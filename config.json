@@ -1,0 +1,47 @@
+{
+  "network": "bsc",
+  "networkLabel": "BNB Smart Chain Mainnet",
+  "chainId": "56",
+  "nativeCurrency": "BNB",
+  "explorer": "https://bscscan.com",
+  "merkleLevels": 20,
+  "defaultPoolKey": "0.1",
+  "deployer": "0x50A847302241beEB5Ea12Cc5f3fe970BEE3e0741",
+  "hasher": "0xFcfAdb28fb0512dce502Cc0E7b522916A2165925",
+  "verifier": "0xa6e6FEC47839F44807E0eAEe3A08E5a767df87b1",
+  "pools": {
+    "10": {
+      "label": "10 BNB",
+      "denomination": "10000000000000000000",
+      "privacyPool": "0xa6e975aFD45EAb092a13Be9D2736E5d4d5451f71",
+      "deployBlock": 107552267,
+      "withdrawalAmount": "9800000000000000000",
+      "marketingFeeBps": 200
+    },
+    "50": {
+      "label": "50 BNB",
+      "denomination": "50000000000000000000",
+      "privacyPool": "0x5BA5F7c634FfB68C197f13faF1F57E8c9fc873fE",
+      "deployBlock": 107552270,
+      "withdrawalAmount": "49000000000000000000",
+      "marketingFeeBps": 200
+    },
+    "0.1": {
+      "label": "0.1 BNB",
+      "denomination": "100000000000000000",
+      "privacyPool": "0x51c58707536a4342A1e91bBB0dCe1560c166d8dC",
+      "deployBlock": 107552260,
+      "withdrawalAmount": "98000000000000000",
+      "marketingFeeBps": 200
+    },
+    "0.5": {
+      "label": "0.5 BNB",
+      "denomination": "500000000000000000",
+      "privacyPool": "0x051ee3b286138353def036679e538812Be2664CB",
+      "deployBlock": 107552264,
+      "withdrawalAmount": "490000000000000000",
+      "marketingFeeBps": 200
+    }
+  },
+  "deployedAt": "2026-07-02T01:54:10.656Z"
+}

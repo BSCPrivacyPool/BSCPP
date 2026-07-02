@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tornado-Style Privacy Pools</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+
+<body>
+  <header>
+    <h1>Tornado 风格隐私池</h1>
+    <p class="subtitle" id="networkSubtitle">Connect -> Deposit -> Backup Note -> Withdraw</p>
+  </header>
+
+  <section class="card pool-select-card">
+    <h2>选择面额池</h2>
+    <p class="muted">四个池子相互独立，Note 与池面额必须一致；切换池子后存取款针对当前所选池。</p>
+    <div class="pool-tabs" id="poolTabs" role="tablist" aria-label="面额池选择">
+      <button type="button" class="pool-tab" data-pool-key="0.1" role="tab">0.1 BNB</button>
+      <button type="button" class="pool-tab" data-pool-key="0.5" role="tab">0.5 BNB</button>
+      <button type="button" class="pool-tab" data-pool-key="10" role="tab">10 BNB</button>
+      <button type="button" class="pool-tab" data-pool-key="50" role="tab">50 BNB</button>
+    </div>
+    <p class="pool-meta muted" id="poolMeta">未选择池</p>
+  </section>
+
+  <section class="card notice-warn">
+    <h2>💰 费用说明（存入前必读）</h2>
+    <p class="fee-highlight" id="feeSummary">请先连接钱包并选择面额池</p>
+    <ul class="fee-list">
+      <li>实际可匿名取出金额为 <strong id="withdrawableLabel">—</strong>（以链上营销费率为准）</li>
+      <li>营销费在存入时自动转给营销钱包，与 Gas 无关</li>
+      <li>取款请用<strong>与存入不同的钱包</strong>连接 MetaMask，粘贴 Note 即可</li>
+      <li>妥善保管 Note；面额错误的 Note 无法在当前池取款</li>
+    </ul>
+  </section>
+
+  <section class="card notice-warn">
+    <h2>🔐 资金安全</h2>
+    <p class="fee-highlight">
+      池内 BNB <strong>仅能通过 ZK 证明取款</strong>；不然上帝来了也 <strong>无法</strong>提走存款。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>钱包连接</h2>
+    <button id="connectBtn">连接 / 刷新 MetaMask</button>
+    <p id="accountInfo" class="muted">未连接</p>
+  </section>
+
+  <section class="card">
+    <h2>① 存入（Deposit）</h2>
+    <p class="muted" id="depositHint">选择面额池并连接钱包后可存入</p>
+    <p class="fee-reminder" id="depositFeeReminder"></p>
+    <label>
+      存入笔数
+      <div class="count-row">
+        <button type="button" id="depositCountMinus" class="count-btn" aria-label="减少">−</button>
+        <input type="number" id="depositCount" min="1" max="50" value="1" />
+        <button type="button" id="depositCountPlus" class="count-btn" aria-label="增加">+</button>
+      </div>
+    </label>
+    <p class="muted" id="depositTotalHint">—</p>
+    <button id="depositBtn" disabled>存入</button>
+    <div id="noteResult" class="hidden">
+      <div class="note-actions">
+        <span class="muted" id="noteResultLabel">生成的 Note</span>
+        <button type="button" id="copyNotesBtn" class="secondary-btn">一键复制全部</button>
+      </div>
+      <pre id="noteOutput" class="note"></pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>② 取出（Withdraw）</h2>
+    <p class="muted" id="withdrawHint">换用新钱包连接，粘贴与当前池面额一致的 Note</p>
+    <p class="muted" id="withdrawRecipientHint">当前取款到账：未连接</p>
+    <label>
+      粘贴 Note（批量可用逗号或换行，最多 20 张）
+      <textarea id="noteInput" rows="4" placeholder="privacy-pool-1-面额wei-nullifier-secret"></textarea>
+    </label>
+    <button id="withdrawBtn" disabled>生成证明并取出</button>
+    <button type="button" id="removeWithdrawnNotesBtn" class="secondary-btn hidden">
+      移除已成功取款的 Note
+    </button>
+    <p id="withdrawStatus" class="muted"></p>
+  </section>
+
+  <section class="card warning">
+    <h2>⚠ 免责声明</h2>
+    <ul>
+      <li>四个面额池匿名集相互独立，小额池更容易被关联分析</li>
+      <li>务必离线备份 Note</li>
+      <li>Note丢了，就是上帝来了也没招</li>
+    </ul>
+  </section>
+
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="vendor/circomlibjs.min.js"></script>
+  <script src="vendor/snarkjs.min.js"></script>
+  <script src="shared/merkle-path.js"></script>
+  <script src="shared/epoch-leaves.js"></script>
+  <script src="shared/query-pool-events.js?v=3"></script>
+  <script src="app.js?v=30"></script>
+</body>
+
+</html>
